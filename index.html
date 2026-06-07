@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI-900 Study Hub — Azure AI Fundamentals</title>
+  <meta name="description" content="Study hub for AI-900: notes, flashcards, and randomized practice quizzes with explanations." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI-900" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    <div class="brand">
+      <span class="brand-logo">AI</span>
+      <div class="brand-text">
+        <strong>AI-900 Study Hub</strong>
+        <small>Microsoft Azure AI Fundamentals</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="overallProgress" class="overall-progress" title="Average best quiz score across sections"></span>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="sectionNav" class="section-nav"><!-- populated by engine --></nav>
+    </aside>
+    <main id="main" class="main">
+      <div id="view" class="view"><!-- populated by engine --></div>
+    </main>
+  </div>
+
+  <div id="navScrim" class="nav-scrim"></div>
+
+  <!-- Engine -->
+  <script src="js/engine.js"></script>
+
+  <!-- Section data -->
+  <script src="data/section-ai-workloads.js"></script>
+  <script src="data/section-responsible-ai.js"></script>
+  <script src="data/section-ml-concepts.js"></script>
+  <script src="data/section-azure-ml.js"></script>
+  <script src="data/section-computer-vision.js"></script>
+  <script src="data/section-nlp.js"></script>
+  <script src="data/section-generative-ai.js"></script>
+
+  <script>StudyHub.start();</script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("SW registration failed", e); });
+      });
+    }
+  </script>
+</body>
+</html>
